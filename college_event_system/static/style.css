@@ -1,0 +1,129 @@
+/* General Page Styling */
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f3f0ff;
+    margin: 0;
+    padding: 0;
+}
+
+h2, h3 {
+    color: #4a148c;
+}
+
+/* Center Content */
+.container {
+    width: 90%;
+    margin: auto;
+    padding: 20px;
+}
+
+/* Navigation Links */
+a {
+    text-decoration: none;
+    color: #00695c;
+    font-weight: bold;
+}
+
+a:hover {
+    color: #004d40;
+}
+
+/* Tables */
+table {
+    border-collapse: collapse;
+    background-color: white;
+    width: 90%;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+table th {
+    background-color: #7b1fa2;
+    color: white;
+    padding: 12px;
+}
+
+table td {
+    padding: 10px;
+    text-align: center;
+    color: #333;
+}
+
+table tr:nth-child(even) {
+    background-color: #ede7f6;
+}
+
+/* Buttons */
+button {
+    background-color: #009688;
+    color: white;
+    padding: 8px 18px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    background-color: #00796b;
+}
+
+/* Forms */
+form {
+    background-color: white;
+    padding: 25px;
+    width: 360px;
+    margin: auto;
+    border-radius: 8px;
+    box-shadow: 0 0 12px rgba(0,0,0,0.15);
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #b39ddb;
+    border-radius: 5px;
+}
+
+/* Flash Messages */
+.success {
+    color: #2e7d32;
+    font-weight: bold;
+}
+
+.warning {
+    color: #f57c00;
+    font-weight: bold;
+}
+
+.error {
+    color: #c62828;
+    font-weight: bold;
+}
+
+/* Dashboard Links */
+.dashboard-links {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.dashboard-links a {
+    margin: 0 10px;
+    padding: 7px 14px;
+    background-color: #ff7043;
+    color: white;
+    border-radius: 6px;
+}
+
+.dashboard-links a:hover {
+    background-color: #e64a19;
+}
+
+/* Registered Label */
+.registered {
+    color: #2e7d32;
+    font-weight: bold;
+    background-color: #e8f5e9;
+    padding: 4px 8px;
+    border-radius: 4px;
+}

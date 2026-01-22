@@ -1,0 +1,82 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: "Segoe UI", sans-serif;
+}
+
+body{
+    background: linear-gradient(135deg, #5ab51882, #cfd9df);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* Form Card */
+.form-container{
+    background:#ffffff;
+    width:420px;
+    padding:30px;
+    border-radius:12px;
+    box-shadow:0 8px 25px rgba(0, 0, 0, 0.815);
+}
+
+/* Title */
+.form-container h2{
+    text-align:center;
+    margin-bottom:20px;
+    color:#484876;
+}
+
+/* Inputs */
+.form-container input,
+.form-container textarea,
+.form-container select{
+    width:100%;
+    padding:10px;
+    border:1px solid #ccc;
+    border-radius:6px;
+    margin-bottom:15px;
+    font-size:14px;
+}
+
+/* Buttons */
+.form-container button{
+    width:100%;
+    padding:10px;
+    background: linear-gradient(to right, #93a43f, #f3219f);
+    border:none;
+    border-radius:20px;
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.form-container button:hover{
+    transform:scale(1.05);
+    opacity:0.9;
+}
+
+/* Back link */
+.form-container a{
+    display:block;
+    text-align:center;
+    margin-top:15px;
+    color:#d822a8;
+    font-weight:bold;
+    text-decoration:none;
+}
+
+.form-container a:hover{
+    text-decoration:underline;
+}
+
+/* Delete Page Warning */
+.delete-warning{
+    color:#5fb029;
+    font-weight:bold;
+    text-align:center;
+    margin-bottom:15px;
+}
