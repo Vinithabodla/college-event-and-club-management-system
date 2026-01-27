@@ -2,15 +2,13 @@
 <html>
 <head>
     <title>Clubs</title>
-    {% load static %}
-<link rel="stylesheet" href="{% static 'club.css' %}">
-
+    
 </head>
 <body>
 
-<h2 align="center">All Clubs</h2>
+<h2 ">All Clubs</h2>
 
-<table border="1" align="center" cellpadding="10">
+<table border="1" " cellpadding="10">
     <tr>
         <th>Club Name</th>
         <th>Description</th>
@@ -31,12 +29,12 @@
     </tr>
     {% empty %}
     <tr>
-        <td colspan="3" align="center">No clubs available.</td>
+        <td colspan="3" ">No clubs available.</td>
     </tr>
     {% endfor %}
 </table>
 
-<p align="center">
+<p ">
     <a href="{% url 'student_dashboard' %}">Back to Dashboard</a>
 </p>
 

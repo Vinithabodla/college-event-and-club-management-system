@@ -2,29 +2,28 @@
 <html>
 <head>
     <title>Student Dashboard</title>
-    {% load static %}
-<link rel="stylesheet" href="{% static 'dashboard.css' %}">
+
 
 </head>
 <body>
 
-<h2 align="center">Student Dashboard</h2>
+<h2 >Student Dashboard</h2>
 
-<p align="center">
+<p >
     Welcome, {{ request.user.username }} <br>
     Email: {{ request.user.email }}
 </p>
 
-<p align="center">
+<div >
     <a href="{% url 'student_events' %}">View All Events</a> |
     <a href="{% url 'logout' %}">Logout</a>
-</p>
+</div>
 
 <hr>
 
-<h3 align="center">Available Clubs</h3>
+<h3 >Available Clubs</h3>
 
-<table border="1" align="center" cellpadding="10">
+<table border="1"  cellpadding="10">
     <tr>
         <th>Club Name</th>
         <th>Description</th>
@@ -45,7 +44,7 @@
     </tr>
     {% empty %}
     <tr>
-        <td colspan="3" align="center">No clubs available.</td>
+        <td colspan="3" >No clubs available.</td>
     </tr>
     {% endfor %}
 </table>

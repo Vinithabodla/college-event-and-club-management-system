@@ -1,22 +1,9 @@
 from pathlib import Path
-
-# -------------------------------------------------
-# BASE DIRECTORY
-# -------------------------------------------------
 BASE_DIR = Path(__file__).resolve().parent.parent
-
-
-# -------------------------------------------------
-# SECURITY
-# -------------------------------------------------
 SECRET_KEY = 'django-insecure-change-this'
 DEBUG = True
 ALLOWED_HOSTS = ['127.0.0.1', 'localhost']
 
-
-# -------------------------------------------------
-# APPLICATIONS
-# -------------------------------------------------
 INSTALLED_APPS = [
     'django.contrib.admin',
     'django.contrib.auth',
@@ -29,9 +16,6 @@ INSTALLED_APPS = [
 ]
 
 
-# -------------------------------------------------
-# MIDDLEWARE
-# -------------------------------------------------
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
@@ -41,23 +25,13 @@ MIDDLEWARE = [
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
-
-
-# -------------------------------------------------
-# ROOT URLS & WSGI
-# -------------------------------------------------
 ROOT_URLCONF = 'college_event_system.urls'
 
 WSGI_APPLICATION = 'college_event_system.wsgi.application'
-
-
-# -------------------------------------------------
-# TEMPLATES  (core/templates/)
-# -------------------------------------------------
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [],               # We use core/templates
+        'DIRS': [],               
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
@@ -69,15 +43,10 @@ TEMPLATES = [
         },
     },
 ]
-
-
-# -------------------------------------------------
-# DATABASE (PostgreSQL)
-# -------------------------------------------------
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.postgresql',
-        'NAME': 'college_event',
+        'NAME': 'college_db',
         'USER': 'postgres',
         'PASSWORD': 'root',
         'HOST': 'localhost',
@@ -85,16 +54,7 @@ DATABASES = {
     }
 }
 
-
-# -------------------------------------------------
-# CUSTOM USER MODEL
-# -------------------------------------------------
 AUTH_USER_MODEL = 'core.User'
-
-
-# -------------------------------------------------
-# AUTHENTICATION
-# -------------------------------------------------
 AUTHENTICATION_BACKENDS = [
     'django.contrib.auth.backends.ModelBackend',
 ]
@@ -117,28 +77,13 @@ AUTH_PASSWORD_VALIDATORS = [
         'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator',
     },
 ]
-
-
-
-# -------------------------------------------------
-# INTERNATIONALIZATION
-# -------------------------------------------------
 LANGUAGE_CODE = 'en-us'
 TIME_ZONE = 'Asia/Kolkata'
 USE_I18N = True
 USE_TZ = True
 
-
-# -------------------------------------------------
-# STATIC FILES
-# -------------------------------------------------
 STATIC_URL = '/static/'
 STATICFILES_DIRS = [BASE_DIR / 'static']
-
-
-# -------------------------------------------------
-# DEFAULT PRIMARY KEY FIELD TYPE
-# -------------------------------------------------
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'

@@ -2,17 +2,14 @@
 <html>
 <head>
     <title>Add Event</title>
-    {% load static %}
-<link rel="stylesheet" href="{% static 'event.css' %}">
-
 </head>
 <body>
 
-<h2 align="center">Add Event</h2>
+<h2 >Add Event</h2>
 
-<form method="post" align="center">
+<form method="post" >
     {% csrf_token %}
-    <table align="center" cellpadding="10">
+    <table cellpadding="10">
         <tr>
             <td>Club:</td>
             <td>{{ form.club }}</td>
@@ -41,9 +38,9 @@
     </table>
 </form>
 
-<p align="center">
+<div>
     <a href="{% url 'admin_dashboard' %}">Back to Dashboard</a>
-</p>
+</div>
 
 </body>
 </html>

@@ -1,23 +1,21 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Admin Login</title>
-    {% load static %}
-    <link rel="stylesheet" href="{% static 'admin_login.css' %}">
+    <title></title>
 </head>
 <body>
-
-<div class="admin-container">
-    <h2>Admin Login</h2>
+<h2 ">ADMIN-LOGIN</h2>
+<div >
+    <h2>ADMIN LOGIN</h2>
 
     <form method="post">
         {% csrf_token %}
 
-        <div class="input-box">
+        <div >
             <input type="email" name="email" placeholder="Admin Email" required>
         </div>
 
-        <div class="input-box">
+        <div >
             <input type="password" name="password" placeholder="Password" required>
         </div>
 
@@ -25,10 +23,10 @@
     </form>
 
     {% if error %}
-        <p class="error">{{ error }}</p>
+        <p>{{ error }}</p>
     {% endif %}
 
-    <div class="back-link">
+    <div >
         Back to Student / Club Head Login?  
         <a href="{% url 'login' %}">Click here</a>
     </div>

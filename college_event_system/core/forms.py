@@ -3,9 +3,9 @@ from django.contrib.auth.forms import UserCreationForm
 from .models import User, Club, Event
 
 
-# -----------------------------
+
 # Signup Form
-# -----------------------------
+
 class SignupForm(UserCreationForm):
     ROLE_CHOICES = (
         ('ADMIN', 'Admin'),
@@ -27,7 +27,7 @@ class SignupForm(UserCreationForm):
     def clean_role(self):
         role = self.cleaned_data.get('role')
 
-        # Allow only ONE admin in the entire system
+        
         if role == 'ADMIN':
             if User.objects.filter(role='ADMIN').exists():
                 raise forms.ValidationError(
@@ -35,26 +35,24 @@ class SignupForm(UserCreationForm):
                 )
         return role
 
-# -----------------------------
+
 # Login Form (Email + Password)
-# -----------------------------
+
 class LoginForm(forms.Form):
     email = forms.EmailField()
     password = forms.CharField(widget=forms.PasswordInput)
 
 
-# -----------------------------
 # Club Form (Admin)
-# -----------------------------
+
 class ClubForm(forms.ModelForm):
     class Meta:
         model = Club
         fields = ['name', 'description']
 
 
-# -----------------------------
 # Assign Club Head Form (Admin)
-# -----------------------------
+
 class AssignClubHeadForm(forms.Form):
     club = forms.ModelChoiceField(queryset=Club.objects.all())
     club_head = forms.ModelChoiceField(
@@ -63,10 +61,17 @@ class AssignClubHeadForm(forms.Form):
     )
 
 
-# -----------------------------
+
 # Event Form (Admin & Club Head)
-# -----------------------------
+
 class EventForm(forms.ModelForm):
     class Meta:
         model = Event
         fields = ['club', 'title', 'description', 'date']
+        
+class AssignClubHeadForm(forms.Form):
+    club = forms.ModelChoiceField(queryset=Club.objects.all())
+    club_head = forms.ModelChoiceField(
+        queryset=User.objects.filter(role='STUDENT'),
+        label="Select New Club Head"
+    )

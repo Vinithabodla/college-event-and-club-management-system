@@ -5,28 +5,29 @@ from .models import User, Club, Event, EventRegistration
 from .forms import SignupForm, LoginForm, ClubForm, AssignClubHeadForm, EventForm
 from .forms import EventForm
 from django.contrib import messages
-
-
-# -----------------------------
-# SIGNUP
-# -----------------------------
 def signup_view(request):
     if request.method == 'POST':
         form = SignupForm(request.POST)
         if form.is_valid():
             user = form.save(commit=False)
+
+            # Only one admin allowed
             if user.role == 'ADMIN':
+                if User.objects.filter(role='ADMIN').exists():
+                    messages.error(request, "Only one Admin can be registered.")
+                    return render(request, 'signup.html', {'form': form})
                 user.is_staff = True
+
             user.save()
+            messages.success(request, "Account created successfully! Please login.")
             return redirect('login')
+        # else:
+        #     messages.error(request, "Please correct the errors below.")
     else:
         form = SignupForm()
+
     return render(request, 'signup.html', {'form': form})
 
-
-# -----------------------------
-# COMMON LOGIN (Student & ClubHead)
-# -----------------------------
 def login_view(request):
     form = LoginForm(request.POST or None)
     if request.method == 'POST':
@@ -44,11 +45,7 @@ def login_view(request):
             else:
                 return render(request, 'login.html', {'form': form, 'error': 'Invalid credentials'})
     return render(request, 'login.html', {'form': form})
-
-
-# -----------------------------
 # ADMIN LOGIN
-# -----------------------------
 def admin_login_view(request):
     form = LoginForm(request.POST or None)
     if request.method == 'POST':
@@ -63,29 +60,12 @@ def admin_login_view(request):
             else:
                 return render(request, 'admin_login.html', {'form': form, 'error': 'Invalid Admin credentials'})
     return render(request, 'admin_login.html', {'form': form})
-
-
-# -----------------------------
 # LOGOUT
-# -----------------------------
+
 def logout_view(request):
     logout(request)
     return redirect('login')
-
-
-# -----------------------------
 # ADMIN DASHBOARD
-# -----------------------------
-# @login_required
-# def admin_dashboard(request):
-#     clubs = Club.objects.all()
-#     students = User.objects.filter(role='STUDENT')
-#     registrations = EventRegistration.objects.all()
-#     return render(request, 'admin_dashboard.html', {
-#         'clubs': clubs,
-#         'students': students,
-#         'registrations': registrations
-#     })
 @login_required
 def admin_dashboard(request):
     if request.user.role != 'ADMIN':
@@ -104,9 +84,9 @@ def admin_dashboard(request):
     })
 
 
-# -----------------------------
+
 # ADD CLUB
-# -----------------------------
+
 @login_required
 def add_club(request):
     if request.method == 'POST':
@@ -118,10 +98,8 @@ def add_club(request):
         form = ClubForm()
     return render(request, 'add_club.html', {'form': form})
 
-
-# -----------------------------
 # ASSIGN CLUB HEAD (One per Club)
-# -----------------------------
+
 @login_required
 def assign_clubhead(request):
     if request.method == 'POST':
@@ -129,8 +107,6 @@ def assign_clubhead(request):
         if form.is_valid():
             club = form.cleaned_data['club']
             student = form.cleaned_data['club_head']
-
-            # Check if club already has a club head
             if club.club_head:
                 return render(request, 'assign_clubhead.html', {
                     'form': form,
@@ -151,19 +127,16 @@ def assign_clubhead(request):
     return render(request, 'assign_clubhead.html', {'form': form})
 
 
-# -----------------------------
 # CLUB HEAD DASHBOARD
-# -----------------------------
+
 @login_required
 def clubhead_dashboard(request):
     club = Club.objects.get(club_head=request.user)
     events = Event.objects.filter(club=club)
     return render(request, 'clubhead_dashboard.html', {'club': club, 'events': events})
 
-
-# -----------------------------
 # CLUB HEAD ADD EVENT (Only Own Club)
-# -----------------------------
+
 @login_required
 def clubhead_add_event(request):
     club = Club.objects.get(club_head=request.user)
@@ -182,14 +155,7 @@ def clubhead_add_event(request):
     return render(request, 'clubhead_add_event.html', {'form': form})
 
 
-# -----------------------------
 # STUDENT DASHBOARD
-# -----------------------------
-# @login_required
-# def student_dashboard(request):
-#     clubs = Club.objects.all()
-#     return render(request, 'student_dashboard.html', {'clubs': clubs})
-
 @login_required
 def student_dashboard(request):
     if request.user.role != 'STUDENT':
@@ -203,8 +169,6 @@ def student_events(request):
         return redirect('login')
 
     events = Event.objects.all()
-
-    # Get events already registered by this student
     registered_events = EventRegistration.objects.filter(
         student=request.user
     ).values_list('event_id', flat=True)
@@ -225,9 +189,9 @@ def student_events(request):
         'registered_events': registered_events
     })
 
-# -----------------------------
+
 # STUDENT VIEW EVENTS & REGISTER
-# -----------------------------
+
 @login_required
 def student_events(request):
     if request.user.role != 'STUDENT':
@@ -277,9 +241,9 @@ def admin_add_event(request):
 
     return render(request, 'add_event.html', {'form': form})
 
-# -----------------------------
+
 # UPDATE CLUB
-# -----------------------------
+
 @login_required
 def update_club(request, club_id):
     if request.user.role != 'ADMIN':
@@ -298,9 +262,8 @@ def update_club(request, club_id):
     return render(request, 'update_club.html', {'form': form})
 
 
-# -----------------------------
+
 # DELETE CLUB
-# -----------------------------
 @login_required
 def delete_club(request, club_id):
     if request.user.role != 'ADMIN':
@@ -310,10 +273,8 @@ def delete_club(request, club_id):
     club.delete()
     return redirect('admin_dashboard')
 
-
-# -----------------------------
 # UPDATE EVENT
-# -----------------------------
+
 @login_required
 def update_event(request, event_id):
     if request.user.role != 'ADMIN':
@@ -331,10 +292,26 @@ def update_event(request, event_id):
 
     return render(request, 'update_event.html', {'form': form})
 
+@login_required
+def delete_club(request, club_id):
+    if request.user.role != 'ADMIN':
+        return redirect('login')
 
-# -----------------------------
+    club = get_object_or_404(Club, id=club_id)
+
+    if request.method == "POST":
+     
+        if club.club_head:
+            club_head_user = club.club_head
+            club_head_user.role = 'STUDENT'
+            club_head_user.save()
+        club.delete()
+        return redirect('admin_dashboard')
+
+    return render(request, 'delete_club.html', {'club': club})
+
 # DELETE EVENT
-# -----------------------------
+
 @login_required
 def delete_event(request, event_id):
     if request.user.role != 'ADMIN':
@@ -343,3 +320,32 @@ def delete_event(request, event_id):
     event = get_object_or_404(Event, id=event_id)
     event.delete()
     return redirect('admin_dashboard')
+@login_required
+def assign_clubhead(request):
+    if request.user.role != 'ADMIN':
+        return redirect('login')
+
+    if request.method == 'POST':
+        form = AssignClubHeadForm(request.POST)
+        if form.is_valid():
+            club = form.cleaned_data['club']
+            new_head = form.cleaned_data['club_head']
+
+            # If club already has a head, revert old head to STUDENT
+            if club.club_head:
+                old_head = club.club_head
+                old_head.role = 'STUDENT'
+                old_head.save()
+
+            # Assign new club head
+            new_head.role = 'CLUBHEAD'
+            new_head.save()
+
+            club.club_head = new_head
+            club.save()
+
+            return redirect('admin_dashboard')
+    else:
+        form = AssignClubHeadForm()
+
+    return render(request, 'assign_clubhead.html', {'form': form})

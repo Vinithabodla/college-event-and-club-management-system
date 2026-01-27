@@ -4,13 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
-    {% load static %}
-<link rel="stylesheet" href="{% static 'events.css' %}">
 
 </head>
 <body>
-   <h2 align="center">Update Event</h2>
-<form method="post" align="center">
+   <h2 Update Event</h2>
+<form method="post" 
     {% csrf_token %}
     {{ form.as_p }}
     <button type="submit">Update</button>

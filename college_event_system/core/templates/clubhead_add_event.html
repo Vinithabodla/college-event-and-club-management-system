@@ -2,22 +2,20 @@
 <html>
 <head>
     <title>Add Event (Club Head)</title>
-    {% load static %}
-<link rel="stylesheet" href="{% static 'style.css' %}">
+
 
 </head>
 <body>
 
-<h2 align="center">Add Event for Your Club</h2>
+<h2 >Add Event for Your Club</h2>
 
-<p align="center">
+<p >
     Club: <strong>{{ request.user.club.name }}</strong>
 </p>
 
-<form method="post" align="center">
+<form method="post" >
     {% csrf_token %}
-    <table align="center" cellpadding="10">
-        <!-- Club field is hidden because club head can add events only for their own club -->
+    <table  cellpadding="10">
         <tr style="display:none;">
             <td>Club:</td>
             <td>{{ form.club }}</td>
@@ -39,7 +37,7 @@
         </tr>
 
         <tr>
-            <td colspan="2" align="center">
+            <td colspan="2" >
                 <button type="submit">Create Event</button>
             </td>
         </tr>
@@ -47,12 +45,12 @@
 </form>
 
 {% if form.errors %}
-    <div align="center" style="color:red;">
+    <div  style="color:red;">
         {{ form.errors }}
     </div>
 {% endif %}
 
-<p align="center">
+<p >
     <a href="{% url 'clubhead_dashboard' %}">Back to Dashboard</a>
 </p>
 

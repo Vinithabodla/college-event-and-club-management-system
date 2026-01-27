@@ -2,28 +2,26 @@
 <html>
 <head>
     <title>Club Head Dashboard</title>
-  {% load static %}
-<link rel="stylesheet" href="{% static 'dashboard.css' %}">
+
 </head>
 <body>
 
-<h2 align="center">Club Head Dashboard</h2>
-
-<p align="center">
+<h2>Club Head Dashboard</h2>
+<div>
     Welcome, {{ request.user.username }} <br>
     Club: <strong>{{ club.name }}</strong>
-</p>
+</div>
 
-<p align="center">
+<div>
     <a href="{% url 'clubhead_add_event' %}">Add New Event</a> |
     <a href="{% url 'logout' %}">Logout</a>
-</p>
+</div>
 
-<hr>
 
-<h3 align="center">Your Club Events</h3>
 
-<table border="1" align="center" cellpadding="10">
+<h3>Your Club Events</h3>
+
+<table border="1" cellpadding="10">
     <tr>
         <th>Title</th>
         <th>Description</th>
@@ -40,7 +38,7 @@
     </tr>
     {% empty %}
     <tr>
-        <td colspan="4" align="center">No events created yet.</td>
+        <td colspan="4">No events created yet.</td>
     </tr>
     {% endfor %}
 </table>

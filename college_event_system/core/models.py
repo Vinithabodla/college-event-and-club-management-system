@@ -2,10 +2,8 @@ from django.db import models
 from django.contrib.auth.models import AbstractBaseUser, BaseUserManager, PermissionsMixin
 from django.utils import timezone
 
-
-# -----------------------------
 # Custom User Manager
-# -----------------------------
+
 class UserManager(BaseUserManager):
     def create_user(self, email, username, password=None, role='STUDENT'):
         if not email:
@@ -20,7 +18,6 @@ class UserManager(BaseUserManager):
         user.set_password(password)
         user.save(using=self._db)
         return user
-
     def create_superuser(self, email, username, password):
         user = self.create_user(
             email=email,
@@ -36,7 +33,6 @@ class UserManager(BaseUserManager):
 
 # -----------------------------
 # Custom User Model
-# -----------------------------
 class User(AbstractBaseUser, PermissionsMixin):
 
     ROLE_CHOICES = (
@@ -61,11 +57,8 @@ class User(AbstractBaseUser, PermissionsMixin):
 
     def __str__(self):
         return self.email
-
-
-# -----------------------------
 # Club Model
-# -----------------------------
+
 class Club(models.Model):
     name = models.CharField(max_length=100, unique=True)
     description = models.TextField()
@@ -81,11 +74,7 @@ class Club(models.Model):
 
     def __str__(self):
         return self.name
-
-
-# -----------------------------
 # Event Model
-# -----------------------------
 class Event(models.Model):
     club = models.ForeignKey(Club, on_delete=models.CASCADE)
     title = models.CharField(max_length=200)
@@ -101,10 +90,8 @@ class Event(models.Model):
     def __str__(self):
         return f"{self.title} - {self.club.name}"
 
-
-# -----------------------------
 # Event Registration Model
-# -----------------------------
+
 class EventRegistration(models.Model):
     student = models.ForeignKey(
         User,
