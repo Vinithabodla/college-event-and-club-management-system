@@ -2,10 +2,14 @@
 <html>
 <head>
     <title>Admin Dashboard</title>
+ {% load static %}
+    <link rel="stylesheet" href="{% static 'admin_dashboard.css' %}">
+</head>
 </head>
 <body>
 
 <h2 >Admin Dashboard</h2>
+
 
 <p >
     <a href="{% url 'add_club' %}">Add New Club</a> |
